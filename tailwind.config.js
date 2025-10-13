@@ -3,29 +3,26 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
-      // Add your custom color palette here
       colors: {
-        'space-cadet': '#10002b',
-        'dark-purple': '#240046',
-        'purple-base': '#3c096c',
-        'purple-light': '#5a189a',
-        'medium-purple': '#7b2cbf',
-        'amethyst': '#9d4edd',
-        'mauve': '#c77dff',
-        'lavender': '#e0aaff',
+        // New Green & Neutral Palette
+        'sage-green': '#96a78d',     // Muted green for accents and buttons
+        'tea-green': '#b6ceb4',      // Lighter green for hover states or backgrounds
+        'mint-cream': '#d9e9cf',   // Very light green for card backgrounds
+        'off-white': '#f0f0f0',     // Main light background
+        'charcoal': '#333333',     // Dark gray for all text
       },
-      // Define the keyframes for our animation
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(-4%)' },
           '50%': { transform: 'translateY(4%)' },
         }
       },
-      // Make the animation available as a utility class
       animation: {
         float: 'float 6s ease-in-out infinite',
       }
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
 };
