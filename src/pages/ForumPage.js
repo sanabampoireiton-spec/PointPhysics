@@ -9,7 +9,7 @@ const ForumPage = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/posts');
+        const res = await fetch('http://localhost:5000/api/posts'); // Changed URL
         const data = await res.json();
         setPosts(data);
       } catch (error) {
@@ -33,15 +33,14 @@ const ForumPage = () => {
         <div className="space-y-4">
           {posts.length > 0 ? (
             posts.map(post => (
-              <div key={post._id} className="bg-white p-6 rounded-lg shadow-md">
-                <h2 className="text-2xl font-bold hover:text-sage-green transition-colors">
-                  {/* Later, this will be a Link to the post details page */}
-                  <a href="#">{post.title}</a>
+              <Link to={`/forum/post/${post._id}`} key={post._id} className="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                <h2 className="text-2xl font-bold text-charcoal hover:text-sage-green transition-colors">
+                  {post.title}
                 </h2>
                 <p className="text-sm text-gray-500 mt-1">
                   Posted by {post.authorName} on {new Date(post.date).toLocaleDateString()}
                 </p>
-              </div>
+              </Link>
             ))
           ) : (
             <p>No posts yet. Be the first to create one!</p>

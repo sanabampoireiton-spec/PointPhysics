@@ -4,14 +4,12 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 const ArticlePage = () => {
-  // --- All the component's logic is inside this function ---
-
   const { issueId } = useParams();
   const [issue, setIssue] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/magazine/${issueId}`)
+    fetch(`http://localhost:5000/api/magazine/${issueId}`) // Changed URL
       .then(response => response.json())
       .then(data => {
         setIssue(data);
@@ -24,11 +22,7 @@ const ArticlePage = () => {
   }, [issueId]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-off-white flex justify-center items-center">
-        <h1 className="text-3xl text-charcoal">Loading Article...</h1>
-      </div>
-    );
+    return <div className="min-h-screen bg-off-white flex justify-center items-center"><h1 className="text-3xl text-charcoal">Loading Article...</h1></div>;
   }
 
   if (!issue || issue.message) {
@@ -41,7 +35,6 @@ const ArticlePage = () => {
     );
   }
 
-  // This `return` statement is now correctly inside the function
   return (
     <div className="flex flex-col min-h-screen bg-off-white text-charcoal font-sans">
       <Navbar />
@@ -64,6 +57,6 @@ const ArticlePage = () => {
       <Footer />
     </div>
   );
-}; // --- The function ends here ---
+};
 
 export default ArticlePage;
