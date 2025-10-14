@@ -1,111 +1,92 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import MagazineSection from "../components/MagazineSection";
-import logo from "../logo.png";
-import ScrollAnimationWrapper from "../components/ScrollAnimationWrapper";
 import Footer from "../components/Footer";
+import ScrollAnimationWrapper from "../components/ScrollAnimationWrapper";
+import logo from "../logo.png";
+import physicsForumLogo from "../assets/physics-forum-logo.png";
 
+// Import leadership images
 import convenorImage from "../assets/convenor.jpg";
 import chairpersonImage from "../assets/chairperson.jpg";
 import chiefPatronImage from "../assets/chief-patron.jpg";
 
 const HomePage = () => {
-  return (
-    <div className="min-h-screen bg-mint-cream text-charcoal font-sans">
-      <Navbar />
+    return (
+        <div className="bg-space-black text-light-gray font-sans">
+            <Navbar />
 
-      {/* --- UPDATED HERO SECTION --- */}
-      <header id="home" className="text-center min-h-screen flex flex-col justify-center items-center p-4">
-        <img
-          src={logo}
-          alt="Physics Point Logo"
-          // Increased size and ensured no visible border.
-          // The logo's background should be transparent for true blending.
-          className="h-40 md:h-64 mb-8 animate-float object-contain" 
-        />
-        <h1 className="text-4xl md:text-6xl font-bold mb-4">
-          Welcome to Physics Point
-        </h1>
-        <p className="text-lg md:text-2xl text-sage-green">
-          Explore, Discuss, and Discover the Universe of Physics
-        </p>
-      </header>
-      {/* --- END UPDATED HERO SECTION --- */}
+            <header id="home" className="relative h-screen flex flex-col justify-center items-center text-center text-white p-4 overflow-hidden">
+                <video autoPlay loop muted className="absolute top-1/2 left-1/2 w-full h-full -translate-x-1/2 -translate-y-1/2 object-cover z-0">
+                    <source src="/hero-video.mp4" type="video/mp4" />
+                </video>
+                <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+                <div className="relative z-20">
+                    <ScrollAnimationWrapper delay={100}>
+                        <img src={physicsForumLogo} alt="Physics Forum Logo" className="w-32 h-32 md:w-48 md:h-48 mx-auto mb-8 animate-pulse-subtle -translate-y-28" />
+                    </ScrollAnimationWrapper>
 
-      {/* Features Section */}
-      <section id="resources" className="py-20 px-4 md:px-20 grid md:grid-cols-3 gap-8 bg-off-white">
-        <ScrollAnimationWrapper>
-          <div className="bg-white p-6 rounded-lg shadow-lg h-full">
-            <h2 className="text-xl font-bold mb-2">Interactive Forum</h2>
-            <p>Ask questions, share solutions, and collaborate with physics enthusiasts.</p>
-          </div>
-        </ScrollAnimationWrapper>
-        <ScrollAnimationWrapper delay={200}>
-          <div className="bg-white p-6 rounded-lg shadow-lg h-full">
-            <h2 className="text-xl font-bold mb-2">Latest Discoveries</h2>
-            <p>Stay updated with the latest research, articles, and breakthroughs in physics.</p>
-          </div>
-        </ScrollAnimationWrapper>
-        <ScrollAnimationWrapper delay={400}>
-          <div className="bg-white p-6 rounded-lg shadow-lg h-full">
-            <h2 className="text-xl font-bold mb-2">Learning Resources</h2>
-            <p>Access tutorials, notes, and problem-solving guides curated for learners.</p>
-          </div>
-        </ScrollAnimationWrapper>
-      </section>
+                    <ScrollAnimationWrapper>
+                        <h1 className="text-5xl md:text-8xl font-bold mb-4 leading-tight text-white flex justify-center items-center font-futuristic">
+                            Khurumjari
+                            <img src="/khurumjari-gif.gif" alt="Khurumjari animation" className="h-24 w-20 md:h-28 md:w-24 ml-4" />
+                        </h1>
+                    </ScrollAnimationWrapper>
+                    <ScrollAnimationWrapper delay={200}>
+                        <p className="text-lg md:text-2xl text-electric-cyan mb-8 max-w-3xl mx-auto">
+                            A Forum of Minds — Students, Teachers, and the Endless Quest for Understanding.
+                        </p>
+                    </ScrollAnimationWrapper>
+                    <ScrollAnimationWrapper delay={400}>
+                        <Link to="/forum" className="bg-electric-cyan text-space-black font-bold px-8 py-4 rounded-md hover:opacity-80 transition-all text-lg">
+                            Explore the Forum
+                        </Link>
+                    </ScrollAnimationWrapper>
+                </div>
+            </header>
 
-      <ScrollAnimationWrapper>
-        <MagazineSection />
-      </ScrollAnimationWrapper>
-
-      {/* Leadership Section */}
-      <section id="leadership" className="py-20 px-4 md:px-20 bg-mint-cream">
-        <h2 className="text-4xl font-bold text-center mb-12">Our Leadership</h2>
-        <div className="grid md:grid-cols-3 gap-10">
-          <ScrollAnimationWrapper>
-            <div className="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col h-full">
-              <img src={convenorImage} alt="Convenor" className="w-full h-64 object-cover" />
-              <div className="p-6 flex-grow">
-                <h3 className="text-2xl font-bold text-sage-green mb-2">The Convenor</h3>
-                <p className="text-gray-600 mb-4">Dr. Elara Vance, PhD</p>
-                <p>Dr. Vance is a distinguished astrophysicist and founder of Physics Point...</p>
-              </div>
-            </div>
-          </ScrollAnimationWrapper>
-          <ScrollAnimationWrapper delay={200}>
-            <div className="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col h-full">
-              <img src={chairpersonImage} alt="Chairperson" className="w-full h-64 object-cover" />
-              <div className="p-6 flex-grow">
-                <h3 className="text-2xl font-bold text-sage-green mb-2">The Chairperson</h3>
-                <p className="text-gray-600 mb-4">Professor Rhys Kaelen</p>
-                <p>Professor Kaelen is an esteemed theoretical physicist specializing in string theory...</p>
-              </div>
-            </div>
-          </ScrollAnimationWrapper>
-          <ScrollAnimationWrapper delay={400}>
-            <div className="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col h-full">
-              <img src={chiefPatronImage} alt="Chief Patron" className="w-full h-64 object-cover" />
-              <div className="p-6 flex-grow">
-                <h3 className="text-2xl font-bold text-sage-green mb-2">The Chief Patron</h3>
-                <p className="text-gray-600 mb-4">Dr. Anya Sharma</p>
-                <p>Dr. Sharma, a Nobel laureate in particle physics, serves as our Chief Patron...</p>
-              </div>
-            </div>
-          </ScrollAnimationWrapper>
+            <section id="leadership" className="py-20 px-4 md:px-20 bg-space-black">
+                <h2 className="text-4xl font-bold text-center text-white mb-12">Our Guiding Field</h2>
+                <div className="container mx-auto grid md:grid-cols-3 gap-12 text-center">
+                    {/* Convenor */}
+                    <ScrollAnimationWrapper>
+                        <div className="flex flex-col items-center">
+                            <img src={convenorImage} alt="Convenor" className="w-40 h-40 object-cover rounded-full shadow-lg border-4 border-electric-cyan mb-4" />
+                            <h3 className="text-2xl font-bold text-electric-cyan">The Convenor</h3>
+                            <p className="font-semibold text-white mt-1">Dr. Elara Vance, PhD</p>
+                            <p className="text-light-gray mt-2 max-w-xs">
+                                Founder of Physics Point and a distinguished astrophysicist passionate about making complex physics accessible to all.
+                            </p>
+                        </div>
+                    </ScrollAnimationWrapper>
+                    {/* Chairperson */}
+                    <ScrollAnimationWrapper delay={200}>
+                        <div className="flex flex-col items-center">
+                            <img src={chairpersonImage} alt="Chairperson" className="w-40 h-40 object-cover rounded-full shadow-lg border-4 border-electric-cyan mb-4" />
+                            <h3 className="text-2xl font-bold text-electric-cyan">The Chairperson</h3>
+                            <p className="font-semibold text-white mt-1">Professor Rhys Kaelen</p>
+                            <p className="text-light-gray mt-2 max-w-xs">
+                                Guides our strategic direction, ensuring our content remains cutting-edge and academically rigorous.
+                            </p>
+                        </div>
+                    </ScrollAnimationWrapper>
+                    {/* Chief Patron */}
+                    <ScrollAnimationWrapper delay={400}>
+                        <div className="flex flex-col items-center">
+                            <img src={chiefPatronImage} alt="Chief Patron" className="w-40 h-40 object-cover rounded-full shadow-lg border-4 border-electric-cyan mb-4" />
+                            <h3 className="text-2xl font-bold text-electric-cyan">The Chief Patron</h3>
+                            <p className="font-semibold text-white mt-1">Dr. Anya Sharma</p>
+                            <p className="text-light-gray mt-2 max-w-xs">
+                                A Nobel laureate in particle physics who lends her invaluable expertise and support, inspiring the next generation.
+                            </p>
+                        </div>
+                    </ScrollAnimationWrapper>
+                </div>
+            </section>
+            
+            <Footer />
         </div>
-      </section>
-
-      <section id="forum" className="py-20 px-4 md:px-20 bg-off-white text-center">
-        <h2 className="text-3xl font-bold mb-6">Join Our Community</h2>
-        <p className="mb-6 text-charcoal">Connect with students, researchers, and hobbyists passionate about physics.</p>
-        <button className="bg-sage-green text-white font-bold px-8 py-3 rounded-lg hover:bg-charcoal transition-colors">Get Started</button>
-      </section>
-
-      <ScrollAnimationWrapper>
-        <Footer />
-      </ScrollAnimationWrapper>
-    </div>
-  );
+    );
 };
 
 export default HomePage;

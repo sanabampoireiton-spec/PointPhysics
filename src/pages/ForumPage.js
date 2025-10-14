@@ -9,7 +9,7 @@ const ForumPage = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/posts'); // Changed URL
+        const res = await fetch('https://physics-point-backend.onrender.com/api/posts');
         const data = await res.json();
         setPosts(data);
       } catch (error) {
@@ -20,30 +20,45 @@ const ForumPage = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-off-white text-charcoal font-sans">
+    <div className="flex flex-col min-h-screen bg-space-black text-light-gray font-sans">
       <Navbar />
+
+      {/* --- NEW FORUM HEADER --- */}
+      <header 
+        className="relative py-24 bg-cover bg-center" 
+        style={{ backgroundImage: "url('https://source.unsplash.com/random/1920x1080/?galaxy,stars')" }}
+      >
+        <div className="absolute inset-0 bg-black opacity-60"></div>
+        <div className="relative container mx-auto text-center px-6">
+          <h1 className="text-5xl font-bold text-white">The Forum</h1>
+          <p className="text-lg text-electric-cyan mt-2">Where curiosity meets collaboration.</p>
+        </div>
+      </header>
+
       <main className="flex-grow container mx-auto px-6 py-12">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-4xl font-bold">Forum</h1>
-          <Link to="/create-post" className="bg-sage-green text-white font-bold px-6 py-2 rounded-md hover:bg-charcoal transition-colors">
-            Create New Post
+        <div className="flex justify-end items-center mb-8">
+          <Link to="/create-post" className="bg-electric-cyan text-space-black font-bold px-6 py-2 rounded-md hover:opacity-80 transition-opacity">
+            + Create New Post
           </Link>
         </div>
         
         <div className="space-y-4">
           {posts.length > 0 ? (
             posts.map(post => (
-              <Link to={`/forum/post/${post._id}`} key={post._id} className="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <h2 className="text-2xl font-bold text-charcoal hover:text-sage-green transition-colors">
+              <Link to={`/forum/post/${post._id}`} key={post._id} className="block bg-deep-blue p-6 rounded-lg shadow-md hover:shadow-electric-cyan/20 hover:shadow-lg transition-shadow">
+                <h2 className="text-2xl font-bold text-white hover:text-electric-cyan transition-colors">
                   {post.title}
                 </h2>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-light-gray mt-1">
                   Posted by {post.authorName} on {new Date(post.date).toLocaleDateString()}
                 </p>
               </Link>
             ))
           ) : (
-            <p>No posts yet. Be the first to create one!</p>
+            <div className="bg-deep-blue p-8 rounded-lg shadow-md text-center">
+              <h3 className="text-2xl font-bold text-white">No posts yet.</h3>
+              <p className="text-light-gray mt-2">Be the first to start a discussion!</p>
+            </div>
           )}
         </div>
       </main>

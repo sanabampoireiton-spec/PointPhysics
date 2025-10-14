@@ -4,22 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // New Green & Neutral Palette
-        'sage-green': '#96a78d',     // Muted green for accents and buttons
-        'tea-green': '#b6ceb4',      // Lighter green for hover states or backgrounds
-        'mint-cream': '#d9e9cf',   // Very light green for card backgrounds
-        'off-white': '#f0f0f0',     // Main light background
-        'charcoal': '#333333',     // Dark gray for all text
+        'space-black': '#0B0C10',
+        'deep-blue': '#1F2833',
+        'electric-cyan': '#66FCF1',
+        'light-gray': '#C5C6C7',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(-4%)' },
-          '50%': { transform: 'translateY(4%)' },
-        }
+      // ADD THIS NEW FONT FAMILY
+      fontFamily: {
+        'futuristic': ['Orbitron', 'sans-serif'],
       },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-      }
+      keyframes: { /* ... existing keyframes ... */ },
+      animation: { /* ... existing animations ... */ }
     },
   },
   plugins: [

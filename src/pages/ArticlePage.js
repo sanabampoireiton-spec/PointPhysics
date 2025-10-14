@@ -9,7 +9,7 @@ const ArticlePage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/magazine/${issueId}`) // Changed URL
+    fetch(`https://physics-point-backend.onrender.com/api/magazine/${issueId}`) // Changed URL
       .then(response => response.json())
       .then(data => {
         setIssue(data);

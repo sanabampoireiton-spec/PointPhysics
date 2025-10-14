@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }) => {
     const storedToken = localStorage.getItem('token');
     if (storedToken) {
       try {
-        const res = await fetch('http://localhost:5000/api/users/auth', {
+        const res = await fetch('https://physics-point-backend.onrender.com/api/users/auth', {
           method: 'GET',
           headers: { 'x-auth-token': storedToken },
         });
