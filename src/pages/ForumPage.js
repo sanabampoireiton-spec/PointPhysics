@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+// 1. Import your new local image
+import forumHeaderImage from '../assets/forum-header.jpg';
 
 const ForumPage = () => {
   const [posts, setPosts] = useState([]);
@@ -9,6 +11,7 @@ const ForumPage = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
+        // Use your live Render URL here for production
         const res = await fetch('https://physics-point-backend.onrender.com/api/posts');
         const data = await res.json();
         setPosts(data);
@@ -23,10 +26,10 @@ const ForumPage = () => {
     <div className="flex flex-col min-h-screen bg-space-black text-light-gray font-sans">
       <Navbar />
 
-      {/* --- NEW FORUM HEADER --- */}
       <header 
         className="relative py-24 bg-cover bg-center" 
-        style={{ backgroundImage: "url('https://source.unsplash.com/random/1920x1080/?galaxy,stars')" }}
+        // 2. Use the imported image as the background
+        style={{ backgroundImage: `url(${forumHeaderImage})` }}
       >
         <div className="absolute inset-0 bg-black opacity-60"></div>
         <div className="relative container mx-auto text-center px-6">
