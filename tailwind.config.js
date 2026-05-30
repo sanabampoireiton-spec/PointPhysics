@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -9,15 +9,22 @@ module.exports = {
         'electric-cyan': '#66FCF1',
         'light-gray': '#C5C6C7',
       },
-      // ADD THIS NEW FONT FAMILY
       fontFamily: {
-        'futuristic': ['Orbitron', 'sans-serif'],
+        futuristic: ['Orbitron', 'sans-serif'],
       },
-      keyframes: { /* ... existing keyframes ... */ },
-      animation: { /* ... existing animations ... */ }
+      keyframes: {
+        'pulse-subtle': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.7' },
+        },
+      },
+      animation: {
+        'pulse-subtle': 'pulse-subtle 3s ease-in-out infinite',
+      },
     },
   },
   plugins: [
     require('@tailwindcss/typography'),
+    require('@tailwindcss/line-clamp'),
   ],
 };

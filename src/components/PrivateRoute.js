@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Navigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 
-// This component acts as a gatekeeper for protected pages
 const PrivateRoute = ({ children }) => {
-  // Check if a login token exists in the browser's local storage
-  const isAuthenticated = localStorage.getItem('token');
+  const { isAuthenticated, loading } = useContext(AuthContext);
 
-  // If a token exists, the user is authenticated, so show the requested page.
-  // If not, redirect the user to the login page.
+  // Still verifying token with server — don't redirect yet
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-space-black flex justify-center items-center">
+        <p className="text-electric-cyan text-xl animate-pulse">Verifying session...</p>
+      </div>
+    );
+  }
+
   return isAuthenticated ? children : <Navigate to="/login" />;
 };
 
